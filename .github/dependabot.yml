@@ -47,3 +47,7 @@ updates:
     labels:
       - "dependencies"
       - "github-actions"
+    groups:
+      sdk-actions:
+        patterns:
+          - "auth0/sdk-actions*"

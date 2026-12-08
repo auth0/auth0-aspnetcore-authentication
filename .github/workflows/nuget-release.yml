@@ -29,17 +29,17 @@ jobs:
 
       # Get the version from the branch name
       - id: get_version
-        uses: ./.github/actions/get-version
+        uses: auth0/sdk-actions/common/get-version@d1ff1efcce079e91374da3cae7bfff21f312c505 # v0.1.0
 
       # Get the prerelease flag from the branch name
       - id: get_prerelease
-        uses: ./.github/actions/get-prerelease
+        uses: auth0/sdk-actions/common/get-prerelease@d1ff1efcce079e91374da3cae7bfff21f312c505 # v0.1.0
         with:
           version: ${{ steps.get_version.outputs.version }}
 
       # Get the release notes
       - id: get_release_notes
-        uses: ./.github/actions/get-release-notes
+        uses: auth0/sdk-actions/common/get-release-notes@d1ff1efcce079e91374da3cae7bfff21f312c505 # v0.1.0
         with:
           token: ${{ secrets.github-token }}
           version: ${{ steps.get_version.outputs.version }}
@@ -48,7 +48,7 @@ jobs:
 
       # Check if the tag already exists
       - id: tag_exists
-        uses: ./.github/actions/tag-exists
+        uses: auth0/sdk-actions/common/tag-exists@d1ff1efcce079e91374da3cae7bfff21f312c505 # v0.1.0
         with:
           tag: ${{ steps.get_version.outputs.version }}
           token: ${{ secrets.github-token }}
@@ -67,7 +67,7 @@ jobs:
           nuget-directory: ${{ github.workspace}}/nuget
 
       # Create a release for the tag
-      - uses: ./.github/actions/release-create
+      - uses: auth0/sdk-actions/common/release-create@d1ff1efcce079e91374da3cae7bfff21f312c505 # v0.1.0
         with:
           token: ${{ secrets.github-token }}
           name: ${{ steps.get_version.outputs.version }}
