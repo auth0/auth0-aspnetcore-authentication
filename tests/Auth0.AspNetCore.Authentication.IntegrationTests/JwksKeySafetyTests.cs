@@ -33,8 +33,6 @@ public class JwksKeySafetyTests
 
     private static readonly Dictionary<string, string> KeyLists = BuildKeyLists();
 
-    public static IEnumerable<object[]> KeyListNames => KeyLists.Keys.Select(name => new object[] { name });
-
     public static IEnumerable<object[]> KeyListNamesAndKid =>
         KeyLists.Keys.SelectMany(name => new[] { new object[] { name, true }, new object[] { name, false } });
 
