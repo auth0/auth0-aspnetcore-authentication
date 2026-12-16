@@ -41,9 +41,28 @@ namespace Auth0.AspNetCore.Authentication.IntegrationTests.Builders
         /// <summary>
         /// Mock the `.well-known/jwks.json` request.
         /// </summary>
-        /// <returns>An empty object as the contents are irrelevant for the tests.</returns>
-        public OidcMockBuilder MockJwks()
+        /// <param name="jwksJson">Optional JSON key list to serve instead of the contents of `jwks.json`.</param>
+        /// <returns>The contents of `jwks.json`, or the provided key list.</returns>
+        public OidcMockBuilder MockJwks(string jwksJson = null)
         {
+            if (jwksJson != null)
+            {
+                _mockHandler
+                   .Protected()
+                       .Setup<Task<HttpResponseMessage>>(
+                          "SendAsync",
+                          ItExpr.Is<HttpRequestMessage>(me => me.IsJwksEndPoint()),
+                          ItExpr.IsAny<CancellationToken>()
+                       )
+                       .ReturnsAsync(() => new HttpResponseMessage()
+                       {
+                           StatusCode = HttpStatusCode.OK,
+                           Content = new StringContent(jwksJson, Encoding.UTF8, "application/json"),
+                       });
+
+                return this;
+            }
+
             _mockHandler
                .Protected()
                    .Setup<Task<HttpResponseMessage>>(

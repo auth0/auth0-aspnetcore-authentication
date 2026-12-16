@@ -49,4 +49,13 @@
     <ProjectReference Include="..\..\src\Auth0.AspNetCore.Authentication\Auth0.AspNetCore.Authentication.csproj" />
   </ItemGroup>
 
+  <!--
+    Optional: run the tests against a newer Microsoft.IdentityModel version than the one the library declares,
+    e.g. `dotnet test -p:IdentityModelVersion=8.26.0`. Unset by default. It has to be at least the version the
+    library declares: the library is compiled against that one, so an older version fails to restore or build.
+  -->
+  <ItemGroup Condition="'$(IdentityModelVersion)' != ''">
+    <PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="$(IdentityModelVersion)" />
+  </ItemGroup>
+
 </Project>
