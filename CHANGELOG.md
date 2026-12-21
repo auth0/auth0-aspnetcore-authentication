@@ -1,5 +1,12 @@
 # Change Log
 
+## [1.13.0](https://github.com/auth0/auth0-aspnetcore-authentication/tree/1.13.0) (2026-12-21)
+[Full Changelog](https://github.com/auth0/auth0-aspnetcore-authentication/compare/1.12.0...1.13.0)
+
+**Security**
+- chore: Raise `Microsoft.Bcl.Cryptography` to 10.0.16 [\#315](https://github.com/auth0/auth0-aspnetcore-authentication/pull/315) ([frederikprijck](https://github.com/frederikprijck))
+- chore(deps): Bump Microsoft.IdentityModel.Protocols.OpenIdConnect from 8.22.0 to 8.25.0 [\#307](https://github.com/auth0/auth0-aspnetcore-authentication/pull/307) ([dependabot[bot]](https://github.com/apps/dependabot))
+
 ## [1.12.0](https://github.com/auth0/auth0-aspnetcore-authentication/tree/1.12.0) (2026-11-10)
 [Full Changelog](https://github.com/auth0/auth0-aspnetcore-authentication/compare/1.11.0...1.12.0)
 

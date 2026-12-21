@@ -1,5 +1,6 @@
 {
-  "source_base_path": "/Users/kailashb/work/sdks/dotnet/auth0-aspnetcore-authentication/docs-source",
+  "docfx_version": "2.81.0",
+  "source_base_path": "/Users/kailash.b/work/sdks/dotnet/auth0-aspnetcore-authentication/docs-source",
   "xrefmap": "xrefmap.yml",
   "files": [
     {
