@@ -15,7 +15,7 @@
     <PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.25.0" />
     <!-- Microsoft.IdentityModel.Tokens depends on Microsoft.Bcl.Cryptography 10.0.2, which NuGet audit flags (NU1903, GHSA-jhxf-6qff-p2jg). Raise it to the patched version for consumers. Remove this reference once Microsoft.IdentityModel.Tokens depends on Microsoft.Bcl.Cryptography 10.0.16 or later. -->
     <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
-    <PackageReference Include="System.Text.Encodings.Web" Version="10.0.12" />
+    <PackageReference Include="System.Text.Encodings.Web" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup>
